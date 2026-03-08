@@ -1,71 +1,38 @@
-.page {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.header {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.title {
-    margin: 0;
-    font-size: 32px;
-    font-weight: 700;
-}
-
-.subtitle {
-    margin: 0;
-    color: #6b7280;
-}
-
-.userCard {
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.userLabel {
-    margin: 0 0 8px;
-    font-size: 14px;
-    color: #6b7280;
-}
-
-.userEmail {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.grid {
+.statsGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
-.card {
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 20px;
+.statCard {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 18px;
+    padding: 22px;
 }
 
-.cardTitle {
+.statLabel {
     margin: 0 0 8px;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 13px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
-.cardText {
-    margin: 0 0 16px;
-    color: #6b7280;
-    line-height: 1.5;
+.statValue {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: #f8fafc;
 }
 
-.cardLink {
-    display: inline-block;
-    font-weight: 600;
+.error {
+    margin: 0;
+    color: #f87171;
+}
+
+@media (max-width: 900px) {
+    .statsGrid {
+        grid-template-columns: 1fr;
+    }
 }

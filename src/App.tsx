@@ -3,6 +3,7 @@ import { LoginPage } from "@/features/auth/LoginPage"
 import { RegisterPage } from "@/features/auth/RegisterPage"
 import { ChangePasswordPage } from "@/features/user/ChangePasswordPage"
 import { HomePage } from "@/features/home/HomePage"
+import { ExpensesPage } from "@/features/expenses/ExpensesPage"
 import { ProtectedRoute } from "@/components/layout/ProtectedRoute"
 import { AppLayout } from "@/components/layout/AppLayout"
 
@@ -20,6 +21,7 @@ function App() {
                 }
             >
                 <Route path="/" element={<HomePage />} />
+                <Route path="/expenses" element={<ExpensesPage />} />
                 <Route path="/change-password" element={<ChangePasswordPage />} />
             </Route>
         </Routes>

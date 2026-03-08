@@ -4,6 +4,7 @@ import { useAuthStore } from "@/features/auth/useAuthStore"
 import { authApi } from "@/features/auth/authApi"
 import { userApi } from "@/features/user/userApi"
 import styles from "@/styles/form.module.css"
+import pageStyles from "@/styles/auth-page.module.css"
 
 export function LoginPage() {
     const [email, setEmail] = useState("")
@@ -32,42 +33,44 @@ export function LoginPage() {
     }
 
     return (
-        <div className={styles.wrapper}>
-            <h2 className={styles.title}>Login</h2>
+        <div className={pageStyles.page}>
+            <div className={styles.wrapper}>
+                <h2 className={styles.title}>Login</h2>
 
-            <form className={styles.form} onSubmit={handleLogin}>
-                <div className={styles.field}>
-                    <label className={styles.label}>Email</label>
-                    <input
-                        className={styles.input}
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-                </div>
+                <form className={styles.form} onSubmit={handleLogin}>
+                    <div className={styles.field}>
+                        <label className={styles.label}>Email</label>
+                        <input
+                            className={styles.input}
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <div className={styles.field}>
-                    <label className={styles.label}>Password</label>
-                    <input
-                        className={styles.input}
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-                </div>
+                    <div className={styles.field}>
+                        <label className={styles.label}>Password</label>
+                        <input
+                            className={styles.input}
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                {error && <p className={styles.error}>{error}</p>}
+                    {error && <p className={styles.error}>{error}</p>}
 
-                <button className={styles.button} type="submit">
-                    Login
-                </button>
-            </form>
+                    <button className={styles.button} type="submit">
+                        Login
+                    </button>
+                </form>
 
-            <p className={styles.footerText}>
-                Non hai un account? <Link to="/register">Registrati</Link>
-            </p>
+                <p className={styles.footerText}>
+                    Non hai un account? <Link to="/register">Registrati</Link>
+                </p>
+            </div>
         </div>
     )
 }

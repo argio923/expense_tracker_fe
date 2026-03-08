@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom"
 import { authApi } from "@/features/auth/authApi"
 import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicator"
 import styles from "@/styles/form.module.css"
+import pageStyles from "@/styles/auth-page.module.css"
 
 export function RegisterPage() {
     const [email, setEmail] = useState("")
@@ -38,44 +39,46 @@ export function RegisterPage() {
     }
 
     return (
-        <div className={styles.wrapper}>
-            <h2 className={styles.title}>Register</h2>
+        <div className={pageStyles.page}>
+            <div className={styles.wrapper}>
+                <h2 className={styles.title}>Register</h2>
 
-            <form className={styles.form} onSubmit={handleRegister}>
-                <div className={styles.field}>
-                    <label className={styles.label}>Email</label>
-                    <input
-                        className={styles.input}
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-                </div>
+                <form className={styles.form} onSubmit={handleRegister}>
+                    <div className={styles.field}>
+                        <label className={styles.label}>Email</label>
+                        <input
+                            className={styles.input}
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <div className={styles.field}>
-                    <label className={styles.label}>Password</label>
-                    <input
-                        className={styles.input}
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-                </div>
+                    <div className={styles.field}>
+                        <label className={styles.label}>Password</label>
+                        <input
+                            className={styles.input}
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <PasswordStrengthIndicator password={password} />
+                    <PasswordStrengthIndicator password={password} />
 
-                {error && <p className={styles.error}>{error}</p>}
+                    {error && <p className={styles.error}>{error}</p>}
 
-                <button className={styles.button} type="submit">
-                    Register
-                </button>
-            </form>
+                    <button className={styles.button} type="submit">
+                        Register
+                    </button>
+                </form>
 
-            <p className={styles.footerText}>
-                Hai già un account? <Link to="/login">Login</Link>
-            </p>
+                <p className={styles.footerText}>
+                    Hai già un account? <Link to="/login">Login</Link>
+                </p>
+            </div>
         </div>
     )
 }
