@@ -23,6 +23,14 @@ export type RegisterExpenseRequest = {
     expenseDate: string
 }
 
+export type UpdateExpenseRequest = {
+    id: string
+    amount: number
+    category: ExpenseCategory
+    description: string
+    expenseDate: string
+}
+
 export const expenseCategories: ExpenseCategory[] = [
     "FOOD",
     "TRANSPORT",

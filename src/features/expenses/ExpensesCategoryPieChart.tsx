@@ -45,7 +45,7 @@ export function ExpensesCategoryPieChart({
     if (data.length === 0) {
         return (
             <div className={styles.chartEmptyWrapper}>
-                <p className={styles.empty}>No category data available for the current month.</p>
+                <p className={styles.empty}>No category data available for the selected filters.</p>
             </div>
         )
     }
@@ -73,10 +73,15 @@ export function ExpensesCategoryPieChart({
                     </Pie>
 
                     <Tooltip
-                        formatter={(value, _name, props) => [
-                            formatCurrency(Number(value ?? 0)),
-                            props?.payload?.name ?? "Category"
-                        ]}
+                        formatter={(value, _name, props) => {
+                            const numericValue = Number(value ?? 0)
+                            const categoryName =
+                                props && "payload" in props && props.payload?.name
+                                    ? String(props.payload.name)
+                                    : "Category"
+
+                            return [formatCurrency(numericValue), categoryName]
+                        }}
                         contentStyle={{
                             background: "#0f172a",
                             border: "1px solid #374151",

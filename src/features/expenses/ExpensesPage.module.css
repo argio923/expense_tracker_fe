@@ -135,6 +135,13 @@
     gap: 16px;
 }
 
+.itemBottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
 .category {
     display: inline-flex;
     align-items: center;
@@ -163,6 +170,20 @@
     margin: 0;
     font-size: 13px;
     color: #94a3b8;
+}
+
+.editButton {
+    border: 1px solid #374151;
+    background: transparent;
+    color: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.editButton:hover {
+    background: #1f2937;
 }
 
 .metaBar {
@@ -232,6 +253,18 @@
     background: #1d4ed8;
 }
 
+.filtersGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.filtersActions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
 .modalOverlay {
     position: fixed;
     inset: 0;
@@ -291,49 +324,6 @@
     margin-top: 8px;
 }
 
-@media (max-width: 700px) {
-    .section,
-    .summaryCard,
-    .modal {
-        padding: 18px;
-    }
-
-    .sectionTitle {
-        font-size: 18px;
-    }
-
-    .summaryValue {
-        font-size: 24px;
-    }
-
-    .itemTop {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .amount {
-        font-size: 16px;
-    }
-
-    .metaBar {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .summaryTop {
-        align-items: flex-start;
-    }
-
-    .modalActions {
-        flex-direction: column;
-    }
-
-    .button,
-    .secondaryButton {
-        width: 100%;
-        align-self: stretch;
-    }
-}
 .chartWrapper {
     display: flex;
     flex-direction: column;
@@ -369,4 +359,60 @@
 .chartLegendText {
     color: #cbd5e1;
     font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .filtersGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .section,
+    .summaryCard,
+    .modal {
+        padding: 18px;
+    }
+
+    .sectionTitle {
+        font-size: 18px;
+    }
+
+    .summaryValue {
+        font-size: 24px;
+    }
+
+    .itemTop {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .itemBottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .amount {
+        font-size: 16px;
+    }
+
+    .metaBar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .summaryTop {
+        align-items: flex-start;
+    }
+
+    .modalActions,
+    .filtersActions {
+        flex-direction: column;
+    }
+
+    .button,
+    .secondaryButton {
+        width: 100%;
+        align-self: stretch;
+    }
 }

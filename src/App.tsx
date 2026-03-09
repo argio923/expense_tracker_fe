@@ -6,6 +6,7 @@ import { HomePage } from "@/features/home/HomePage"
 import { ExpensesPage } from "@/features/expenses/ExpensesPage"
 import { ProtectedRoute } from "@/components/layout/ProtectedRoute"
 import { AppLayout } from "@/components/layout/AppLayout"
+import { IncomesPage } from "@/features/incomes/IncomesPage"
 
 function App() {
     return (
@@ -22,6 +23,7 @@ function App() {
             >
                 <Route path="/" element={<HomePage />} />
                 <Route path="/expenses" element={<ExpensesPage />} />
+                <Route path="/incomes" element={<IncomesPage />} />
                 <Route path="/change-password" element={<ChangePasswordPage />} />
             </Route>
         </Routes>

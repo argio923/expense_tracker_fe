@@ -1,5 +1,10 @@
 import { http } from "@/api/http"
-import type { ExpenseResponse, RegisterExpenseRequest, ExpenseCategory } from "@/types/expense"
+import type {
+    ExpenseResponse,
+    RegisterExpenseRequest,
+    UpdateExpenseRequest,
+    ExpenseCategory
+} from "@/types/expense"
 
 type GetExpensesParams = {
     dateFrom?: string
@@ -20,5 +25,9 @@ export const expenseApi = {
 
     create: async (data: RegisterExpenseRequest) => {
         await http.post("/expenses", data)
+    },
+
+    update: async (data: UpdateExpenseRequest) => {
+        await http.put("/expenses", data)
     }
 }
